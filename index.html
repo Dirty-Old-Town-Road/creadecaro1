@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreadeCaro — Poterie artisanale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --blanc-argile: #FAF7F0;
+    --blanc-pur: #FFFFFF;
+    --sauge: #3E5C46;
+    --sauge-clair: #8BA88E;
+    --sauge-tres-clair: #DCE6DC;
+    --vert-encre: #1F2E22;
+    --terre: #C2754C;
+    --ombre: rgba(31,46,34,0.10);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--blanc-argile);
+    color:var(--vert-encre);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  /* ===== Texture de fond façon grès ===== */
+  .texture{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.5;
+    z-index:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(62,92,70,0.035) 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(62,92,70,0.045) 0%, transparent 50%);
+  }
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(250,247,240,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--sauge-tres-clair);
+  }
+
+  .header-inner{
+    max-width:1200px;
+    margin:0 auto;
+    padding:22px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Fraunces', serif;
+    font-size:1.5rem;
+    font-weight:600;
+    color:var(--sauge);
+  }
+
+  .logo svg{width:34px;height:34px;flex-shrink:0;}
+
+  .logo-sub{
+    font-family:'Jost', sans-serif;
+    font-size:0.6rem;
+    font-weight:400;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--sauge-clair);
+    display:block;
+    margin-top:2px;
+  }
+
+  .panier-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    color:var(--sauge);
+    border:1px solid var(--sauge-clair);
+    padding:10px 18px;
+    border-radius:30px;
+    transition:all 0.25s ease;
+  }
+  .panier-btn:hover{
+    background:var(--sauge);
+    color:var(--blanc-argile);
+    border-color:var(--sauge);
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    max-width:1200px;
+    margin:0 auto;
+    padding:90px 32px 70px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+
+  .hero-eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--terre);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:'';
+    width:28px;height:1px;
+    background:var(--terre);
+  }
+
+  .hero h1{
+    font-size:clamp(2.6rem, 5vw, 4.4rem);
+    line-height:1.02;
+    color:var(--vert-encre);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--sauge);
+  }
+
+  .hero p{
+    margin-top:26px;
+    max-width:440px;
+    font-size:1.05rem;
+    color:#46594c;
+  }
+
+  .hero-ctas{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .btn-primaire{
+    background:var(--sauge);
+    color:var(--blanc-argile);
+    padding:15px 30px;
+    border-radius:30px;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    transition:transform 0.25s ease, background 0.25s ease;
+    display:inline-block;
+  }
+  .btn-primaire:hover{background:var(--vert-encre); transform:translateY(-2px);}
+
+  .btn-secondaire{
+    padding:15px 24px;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    color:var(--vert-encre);
+    border-bottom:1px solid var(--vert-encre);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  /* Illustration hero : poterie en SVG */
+  .hero-art{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .hero-art svg{
+    width:100%;
+    max-width:380px;
+    height:auto;
+  }
+  .hero-art-bg{
+    position:absolute;
+    width:340px;
+    height:340px;
+    background:var(--sauge-tres-clair);
+    border-radius:50%;
+    z-index:0;
+  }
+  .hero-art svg{position:relative;z-index:1;}
+
+  /* ===== NAV ONGLETS ===== */
+  .categories{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 32px 10px;
+    position:relative;
+    z-index:10;
+  }
+
+  .categories-label{
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--sauge-clair);
+    margin-bottom:18px;
+  }
+
+  .tabs{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--sauge-tres-clair);
+    padding-bottom:0;
+  }
+
+  .tab{
+    position:relative;
+    padding:14px 22px 18px;
+    font-size:0.95rem;
+    color:#6b7d6f;
+    letter-spacing:0.01em;
+    transition:color 0.25s ease;
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+
+  .tab .pastille{
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--sauge-clair);
+    transition:background 0.25s ease;
+  }
+
+  .tab::after{
+    content:'';
+    position:absolute;
+    bottom:-1px; left:0; right:0;
+    height:2px;
+    background:var(--sauge);
+    transform:scaleX(0);
+    transition:transform 0.3s ease;
+  }
+
+  .tab:hover{color:var(--vert-encre);}
+
+  .tab.active{
+    color:var(--sauge);
+    font-weight:500;
+  }
+  .tab.active .pastille{background:var(--terre);}
+  .tab.active::after{transform:scaleX(1);}
+
+  /* ===== GRILLE PRODUITS ===== */
+  .catalogue{
+    max-width:1200px;
+    margin:0 auto;
+    padding:48px 32px 100px;
+    position:relative;
+    z-index:5;
+  }
+
+  .cat-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:34px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .cat-header h2{
+    font-size:1.9rem;
+    color:var(--vert-encre);
+  }
+
+  .cat-count{
+    font-size:0.85rem;
+    color:var(--sauge-clair);
+  }
+
+  .grid-produits{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:28px;
+  }
+
+  .carte{
+    background:var(--blanc-pur);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 1px 2px var(--ombre);
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+    opacity:0;
+    transform:translateY(16px);
+    animation:apparition 0.6s ease forwards;
+    cursor:pointer;
+  }
+
+  .carte:focus-visible{
+    outline:2px solid var(--terre);
+    outline-offset:3px;
+  }
+
+  @keyframes apparition{
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .carte:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 32px var(--ombre);
+  }
+
+  .carte-visuel{
+    height:230px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--sauge-tres-clair);
+    overflow:hidden;
+  }
+
+  .carte-visuel svg{
+    width:62%;
+    height:62%;
+    transition:transform 0.4s ease;
+  }
+  .carte-visuel img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.4s ease;
+  }
+  .carte:hover .carte-visuel img{transform:scale(1.06);}
+  .carte:hover .carte-visuel svg{transform:scale(1.06) rotate(-1deg);}
+
+  .badge{
+    position:absolute;
+    top:14px; left:14px;
+    background:var(--blanc-pur);
+    color:var(--terre);
+    font-size:0.68rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    border-radius:20px;
+  }
+
+  .carte-infos{
+    padding:20px 22px 24px;
+  }
+
+  .carte-infos h3{
+    font-size:1.15rem;
+    font-weight:500;
+    color:var(--vert-encre);
+    margin-bottom:6px;
+  }
+
+  .carte-desc{
+    font-size:0.85rem;
+    color:#73867a;
+    margin-bottom:16px;
+    min-height:2.6em;
+  }
+
+  .carte-bas{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  .prix{
+    font-family:'Fraunces', serif;
+    font-size:1.2rem;
+    color:var(--sauge);
+  }
+
+  .voir-plus{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--blanc-argile);
+    border:1px solid var(--sauge-tres-clair);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.25s ease;
+  }
+  .carte:hover .voir-plus{
+    background:var(--sauge);
+    border-color:var(--sauge);
+  }
+  .carte:hover .voir-plus svg{stroke:var(--blanc-argile);}
+  .voir-plus svg{width:16px;height:16px;stroke:var(--sauge); transition:stroke 0.25s ease;}
+
+  .vide-categorie{
+    grid-column:1/-1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    padding:70px 20px;
+    text-align:center;
+    color:var(--sauge-clair);
+    font-size:0.95rem;
+  }
+  .vide-categorie svg{width:48px;height:48px;}
+  .vide-categorie p{max-width:280px;line-height:1.6;}
+
+  /* ===== BANDE SIGNATURE : ligne d'argile ===== */
+  .ligne-argile{
+    width:100%;
+    height:64px;
+    overflow:hidden;
+    line-height:0;
+  }
+  .ligne-argile svg{width:100%;height:100%;display:block;}
+
+  /* ===== MODALE DETAIL PRODUIT ===== */
+  .modale-fond{
+    position:fixed;
+    inset:0;
+    background:rgba(31,46,34,0.55);
+    backdrop-filter:blur(3px);
+    z-index:200;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .modale-fond.ouverte{
+    opacity:1;
+    visibility:visible;
+  }
+
+  .modale{
+    background:var(--blanc-pur);
+    border-radius:22px;
+    max-width:880px;
+    width:100%;
+    max-height:88vh;
+    overflow-y:auto;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    position:relative;
+    transform:translateY(24px) scale(0.98);
+    transition:transform 0.35s ease;
+    box-shadow:0 30px 60px rgba(31,46,34,0.25);
+  }
+  .modale-fond.ouverte .modale{
+    transform:translateY(0) scale(1);
+  }
+
+  .modale-fermer{
+    position:absolute;
+    top:18px; right:18px;
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--blanc-pur);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--vert-encre);
+    z-index:5;
+    box-shadow:0 2px 8px rgba(31,46,34,0.15);
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .modale-fermer:hover{background:var(--sauge); color:var(--blanc-argile);}
+  .modale-fermer svg{width:18px;height:18px;}
+
+  .modale-visuel{
+    background:var(--sauge-tres-clair);
+    min-height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .modale-visuel img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    cursor:zoom-in;
+  }
+  .modale-visuel svg{width:55%;height:55%;}
+
+  .modale-infos{
+    padding:40px 38px;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .modale-eyebrow{
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--terre);
+    margin-bottom:14px;
+  }
+
+  .modale-infos h3{
+    font-size:1.7rem;
+    color:var(--vert-encre);
+    margin-bottom:14px;
+  }
+
+  .modale-prix{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    color:var(--sauge);
+    margin-bottom:22px;
+  }
+
+  .modale-desc{
+    font-size:0.95rem;
+    line-height:1.7;
+    color:#516759;
+  }
+
+  /* Visionneuse plein écran de la photo */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(15,22,17,0.92);
+    z-index:300;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .lightbox.ouverte{opacity:1; visibility:visible;}
+  .lightbox img{
+    max-width:100%;
+    max-height:100%;
+    border-radius:8px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+  }
+  .lightbox-fermer{
+    position:absolute;
+    top:24px; right:24px;
+    width:42px;height:42px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    transition:background 0.2s ease;
+  }
+  .lightbox-fermer:hover{background:rgba(255,255,255,0.25);}
+  .lightbox-fermer svg{width:20px;height:20px;}
+
+  @media (max-width:720px){
+    .modale{
+      grid-template-columns:1fr;
+      max-height:92vh;
+    }
+    .modale-visuel{min-height:220px;}
+    .modale-infos{padding:28px 24px;}
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--vert-encre);
+    color:var(--sauge-tres-clair);
+    padding:60px 32px 30px;
+  }
+  .footer-inner{
+    max-width:1200px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:40px;
+  }
+  .footer-inner h3{
+    font-size:1.3rem;
+    color:var(--blanc-argile);
+    margin-bottom:14px;
+  }
+  .footer-inner p{font-size:0.88rem;color:#a9bba9; max-width:320px;}
+  .footer-col h4{
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#7f9684;
+    margin-bottom:16px;
+  }
+  .footer-col a, .footer-col p{
+    display:block;
+    font-size:0.88rem;
+    color:#cdd9cd;
+    margin-bottom:10px;
+    transition:color 0.2s ease;
+  }
+  .footer-col a:hover{color:var(--blanc-argile);}
+  .footer-bas{
+    max-width:1200px;
+    margin:50px auto 0;
+    padding-top:24px;
+    border-top:1px solid #33422f;
+    font-size:0.78rem;
+    color:#7f9684;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; padding-top:60px;}
+    .hero-art{order:-1; margin-bottom:10px;}
+    .hero-art svg{max-width:260px;}
+    .hero-art-bg{width:240px;height:240px;}
+    .footer-inner{grid-template-columns:1fr; gap:30px;}
+  }
+  @media (max-width:520px){
+    .header-inner{padding:16px 20px;}
+    .logo{font-size:1.2rem;}
+    .panier-btn span{display:none;}
+    .hero{padding:50px 20px 40px;}
+    .categories, .catalogue{padding-left:20px; padding-right:20px;}
+    .tabs{gap:4px;}
+    .tab{padding:12px 14px 16px; font-size:0.86rem;}
+  }
+
+  /* Accessibilité clavier */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--terre);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="texture"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M14 6C14 6 13 10 13 13C13 17 11 18 11 23C11 30 15 34 20 34C25 34 29 30 29 23C29 18 27 17 27 13C27 10 26 6 26 6" stroke="#3E5C46" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="20" cy="6" rx="6" ry="2" stroke="#3E5C46" stroke-width="2"/>
+        <path d="M15 19C15 19 17 21 20 21C23 21 25 19 25 19" stroke="#3E5C46" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>CreadeCaro
+        <span class="logo-sub">Atelier de poterie</span>
+      </span>
+    </a>
+    <a href="#contact" class="panier-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+      <span>Nous contacter</span>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div>
+      <p class="hero-eyebrow">Façonné à la main, cuit au bois</p>
+      <h1>Des pièces qui <em>respirent</em><br>l'argile et la terre</h1>
+      <p>Vases, lampes, plats et bijoux nés sur le tour, glaçurés à la main dans notre atelier. Chaque pièce porte une légère irrégularité — la signature du fait main.</p>
+      <div class="hero-ctas">
+        <a href="#catalogue" class="btn-primaire">Découvrir la collection</a>
+        <a href="#" class="btn-secondaire">Notre démarche →</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-art-bg"></div>
+      <svg viewBox="0 0 200 220" fill="none">
+        <ellipse cx="100" cy="205" rx="55" ry="8" fill="#3E5C46" opacity="0.12"/>
+        <path d="M70 30C70 30 60 60 60 90C60 130 50 145 50 175C50 200 72 212 100 212C128 212 150 200 150 175C150 145 140 130 140 90C140 60 130 30 130 30" fill="#8BA88E"/>
+        <path d="M70 30C70 30 60 60 60 90C60 130 50 145 50 175C50 200 72 212 100 212C128 212 150 200 150 175C150 145 140 130 140 90C140 60 130 30 130 30" stroke="#1F2E22" stroke-width="2" opacity="0.15"/>
+        <ellipse cx="100" cy="30" rx="32" ry="10" fill="#DCE6DC" stroke="#1F2E22" stroke-width="2" stroke-opacity="0.15"/>
+        <path d="M62 110C62 110 80 118 100 118C120 118 138 110 138 110" stroke="#1F2E22" stroke-width="1.5" opacity="0.2"/>
+        <path d="M58 155C58 155 78 165 100 165C122 165 142 155 142 155" stroke="#1F2E22" stroke-width="1.5" opacity="0.2"/>
+        <circle cx="85" cy="75" r="3" fill="#C2754C" opacity="0.6"/>
+        <circle cx="115" cy="95" r="2" fill="#C2754C" opacity="0.5"/>
+        <circle cx="95" cy="140" r="2.5" fill="#C2754C" opacity="0.55"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== ONGLETS CATEGORIES ===== -->
+  <nav class="categories" id="catalogue">
+    <p class="categories-label">Parcourir l'atelier</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-cat="vase"><span class="pastille"></span>Vases</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="lampe"><span class="pastille"></span>Lampes</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="plat"><span class="pastille"></span>Plats</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="boucles"><span class="pastille"></span>Boucles d'oreilles</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="decorations"><span class="pastille"></span>Décorations</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="autres"><span class="pastille"></span>Autres pièces</button>
+    </div>
+  </nav>
+
+  <!-- ===== CATALOGUE ===== -->
+  <section class="catalogue">
+
+    <div class="cat-header">
+      <h2 id="titre-categorie">Vases</h2>
+      <span class="cat-count" id="compteur-categorie">5 pièces</span>
+    </div>
+
+    <div class="grid-produits" id="grille"></div>
+
+  </section>
+
+  <div class="ligne-argile" aria-hidden="true">
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+      <path d="M0 32 Q150 10 300 32 T600 32 T900 32 T1200 32 V64 H0 Z" fill="#3E5C46"/>
+      <path d="M0 40 Q150 20 300 40 T600 40 T900 40 T1200 40 V64 H0 Z" fill="#1F2E22" opacity="0.5"/>
+    </svg>
+  </div>
+
+</main>
+
+<!-- ===== MODALE DÉTAIL PRODUIT ===== -->
+<div class="modale-fond" id="modale-fond">
+  <div class="modale" id="modale" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+    <button class="modale-fermer" id="modale-fermer" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+    <div class="modale-visuel" id="modale-visuel"></div>
+    <div class="modale-infos">
+      <span class="modale-eyebrow" id="modale-categorie"></span>
+      <h3 id="modale-titre"></h3>
+      <p class="modale-prix" id="modale-prix"></p>
+      <p class="modale-desc" id="modale-desc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VISIONNEUSE PHOTO PLEIN ECRAN ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-fermer" id="lightbox-fermer" aria-label="Fermer la photo en grand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+  </button>
+  <img src="" alt="" id="lightbox-img">
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h3>CreadeCaro</h3>
+      <p>Un petit atelier de céramique où chaque vase, lampe, plat et bijou est tourné, façonné et glaçuré à la main, pièce après pièce.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collection</h4>
+      <a href="#" data-jump="vase">Vases</a>
+      <a href="#" data-jump="lampe">Lampes</a>
+      <a href="#" data-jump="plat">Plats</a>
+      <a href="#" data-jump="boucles">Boucles d'oreilles</a>
+    </div>
+    <div class="footer-col">
+      <h4>Atelier</h4>
+      <p>Rennes, Bretagne</p>
+      <p>Ouvert du mardi au samedi</p>
+      <a href="#">contact@creadecaro.fr</a>
+    </div>
+  </div>
+  <div class="footer-bas">
+    <span>© 2026 CreadeCaro — Poterie artisanale</span>
+    <span>Façonné à la main, comme nos pièces</span>
+  </div>
+</footer>
+
+<script>
+  // ===== Données produits =====
+  const produits = {
+    vase: [
+      {nom:"Vase 1", desc:"Duo de vases cylindriques, grès moucheté", prix:"sur demande", photo:"vase1.png", descLongue:"#TEST Ce duo de vases cylindriques associe un grès moucheté blanc, sobre et discret, à une glaçure jaune éclatante mouchetée de rouge et de vert. Posés côte à côte, ils créent un contraste de textures et de couleurs qui fonctionne aussi bien seul que rempli de quelques branchages."},
+    ],
+    lampe: [
+      {nom:"Lampe L1", desc:"Pied céramique, abat-jour tressé raphia", prix:"sur demande", photo:"L1.png", descLongue:"#TEST Une lampe d'ambiance au pied en céramique bleu pâle, surmonté d'un large abat-jour tressé façon raphia. La lumière filtre à travers les fibres tissées et dessine des reflets chauds, idéale pour une lumière tamisée en salon ou chambre."},
+      {nom:"Lampe L2", desc:"Pied céramique blanc, abat-jour tressé cage", prix:"sur demande", photo:"L2.png", descLongue:"#TEST Variante de la lampe L1, avec un pied en céramique blanche et un abat-jour tressé en forme de cage arrondie. Le jeu de fils croisés laisse passer une lumière chaude et graphique, parfaite pour une touche bohème dans n'importe quelle pièce."},
+    ],
+    plat: [
+      {nom:"Plat 1", desc:"Trio assiette et plats, motif dentelle gaufrée", prix:"sur demande", photo:"plat1.png", descLongue:"#TEST Ce trio en céramique blanche est orné d'un motif en relief inspiré de la dentelle ancienne, obtenu par estampage avant cuisson. L'assiette ronde et les deux plats rectangulaires se marient parfaitement pour une table élégante et texturée."},
+    ],
+    boucles: [
+    ],
+    autres: [
+    ],
+    decorations: [
+      {nom:"Déco 1", desc:"Duo de figurines sur socle bois flotté", prix:"sur demande", photo:"deco1.png", descLongue:"#TEST Deux petites figurines silhouettées, l'une en céramique bleu profond, l'autre aux teintes pêche et corail, fixées sur un socle en bois flotté brut. Une pièce décorative pleine de caractère, à poser sur une étagère ou un coin de bureau."},
+      {nom:"Déco 2", desc:"Petites maisons en céramique, série colorée", prix:"sur demande", photo:"deco2.png", descLongue:"#TEST Une série de petites maisons en céramique aux toits colorés (jaune, bleu, rouge, vert) et détails peints à la main : fenêtres, portes, fleurs. Accompagnées d'un petit arbre, elles forment un adorable village miniature à composer comme on le souhaite."},
+    ]
+  };
+
+  const titres = {
+    vase: "Vases",
+    lampe: "Lampes",
+    plat: "Plats",
+    boucles: "Boucles d'oreilles",
+    decorations: "Décorations",
+    autres: "Autres pièces"
+  };
+
+  // Icônes SVG par catégorie (illustration simplifiée, pas de photo)
+  function iconeProduit(cat){
+    const icones = {
+      vase: `<svg viewBox="0 0 100 110" fill="none"><path d="M38 8C38 8 33 22 33 38C33 58 25 65 25 82C25 96 36 103 50 103C64 103 75 96 75 82C75 65 67 58 67 38C67 22 62 8 62 8" fill="#3E5C46"/><ellipse cx="50" cy="8" rx="14" ry="4.5" fill="#1F2E22"/></svg>`,
+      lampe: `<svg viewBox="0 0 100 110" fill="none"><path d="M35 30 L65 30 L58 78 L42 78 Z" fill="#DCE6DC" stroke="#3E5C46" stroke-width="2"/><rect x="46" y="78" width="8" height="16" fill="#3E5C46"/><ellipse cx="50" cy="96" rx="20" ry="5" fill="#3E5C46"/><line x1="50" y1="6" x2="50" y2="30" stroke="#3E5C46" stroke-width="2"/></svg>`,
+      plat: `<svg viewBox="0 0 100 110" fill="none"><ellipse cx="50" cy="58" rx="42" ry="16" fill="#3E5C46"/><ellipse cx="50" cy="55" rx="34" ry="11" fill="#DCE6DC"/></svg>`,
+      boucles: `<svg viewBox="0 0 100 110" fill="none"><circle cx="35" cy="30" r="6" fill="#1F2E22"/><path d="M35 36 L35 50" stroke="#1F2E22" stroke-width="1.5"/><ellipse cx="35" cy="62" rx="13" ry="16" fill="#3E5C46"/><circle cx="65" cy="30" r="6" fill="#1F2E22"/><path d="M65 36 L65 50" stroke="#1F2E22" stroke-width="1.5"/><ellipse cx="65" cy="62" rx="13" ry="16" fill="#8BA88E"/></svg>`,
+      autres: `<svg viewBox="0 0 100 110" fill="none"><path d="M30 40C30 40 28 55 28 65C28 80 38 88 50 88C62 88 72 80 72 65C72 55 70 40 70 40" fill="#8BA88E"/><path d="M30 40C40 46 60 46 70 40" stroke="#1F2E22" stroke-width="2" fill="none"/><ellipse cx="50" cy="38" rx="20" ry="6" fill="#3E5C46"/></svg>`
+    };
+    return icones[cat] || icones.autres;
+  }
+
+  const grille = document.getElementById('grille');
+  const titreEl = document.getElementById('titre-categorie');
+  const compteurEl = document.getElementById('compteur-categorie');
+  const tabs = document.querySelectorAll('.tab');
+
+  function afficherCategorie(cat){
+    const liste = produits[cat] || [];
+    titreEl.textContent = titres[cat];
+    compteurEl.textContent = liste.length + (liste.length === 1 ? " pièce" : " pièces");
+
+    if(liste.length === 0){
+      grille.innerHTML = `
+        <div class="vide-categorie">
+          <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="#8BA88E" stroke-width="2" stroke-dasharray="4 6"/><path d="M24 32h16M32 24v16" stroke="#8BA88E" stroke-width="2" stroke-linecap="round"/></svg>
+          <p>Cette étagère se remplit bientôt.<br>De nouvelles pièces arrivent dans cette catégorie.</p>
+        </div>
+      `;
+    } else {
+      grille.innerHTML = liste.map((p, i) => `
+        <article class="carte" style="animation-delay:${i * 0.06}s" data-cat="${cat}" data-index="${i}" tabindex="0" role="button" aria-label="Voir le détail de ${p.nom}">
+          <div class="carte-visuel">
+            ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+            ${p.photo ? `<img src="${p.photo}" alt="${p.nom}">` : iconeProduit(cat)}
+          </div>
+          <div class="carte-infos">
+            <h3>${p.nom}</h3>
+            <p class="carte-desc">${p.desc}</p>
+            <div class="carte-bas">
+              <span class="prix">${p.prix}</span>
+              <span class="voir-plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    tabs.forEach(t => {
+      const actif = t.dataset.cat === cat;
+      t.classList.toggle('active', actif);
+      t.setAttribute('aria-selected', actif);
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => afficherCategorie(tab.dataset.cat));
+  });
+
+  document.querySelectorAll('[data-jump]').forEach(lien => {
+    lien.addEventListener('click', (e) => {
+      e.preventDefault();
+      afficherCategorie(lien.dataset.jump);
+      document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  // ===== Modale détail produit =====
+  const modaleFond = document.getElementById('modale-fond');
+  const modaleVisuel = document.getElementById('modale-visuel');
+  const modaleCategorie = document.getElementById('modale-categorie');
+  const modaleTitre = document.getElementById('modale-titre');
+  const modalePrix = document.getElementById('modale-prix');
+  const modaleDesc = document.getElementById('modale-desc');
+  const modaleFermer = document.getElementById('modale-fermer');
+
+  function ouvrirModale(cat, index){
+    const p = produits[cat][index];
+    if(!p) return;
+
+    modaleCategorie.textContent = titres[cat];
+    modaleTitre.textContent = p.nom;
+    modalePrix.textContent = p.prix;
+    modaleDesc.textContent = p.descLongue || p.desc;
+
+    modaleVisuel.innerHTML = p.photo
+      ? `<img src="${p.photo}" alt="${p.nom}" id="modale-img">`
+      : iconeProduit(cat);
+
+    modaleFond.classList.add('ouverte');
+    document.body.style.overflow = 'hidden';
+
+    if(p.photo){
+      const imgModale = document.getElementById('modale-img');
+      imgModale.addEventListener('click', () => ouvrirLightbox(p.photo, p.nom));
+    }
+  }
+
+  function fermerModale(){
+    modaleFond.classList.remove('ouverte');
+    document.body.style.overflow = '';
+  }
+
+  grille.addEventListener('click', (e) => {
+    const carte = e.target.closest('.carte');
+    if(!carte) return;
+    ouvrirModale(carte.dataset.cat, Number(carte.dataset.index));
+  });
+
+  grille.addEventListener('keydown', (e) => {
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    const carte = e.target.closest('.carte');
+    if(!carte) return;
+    e.preventDefault();
+    ouvrirModale(carte.dataset.cat, Number(carte.dataset.index));
+  });
+
+  modaleFermer.addEventListener('click', fermerModale);
+  modaleFond.addEventListener('click', (e) => {
+    if(e.target === modaleFond) fermerModale();
+  });
+
+  // ===== Visionneuse photo plein écran =====
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxFermer = document.getElementById('lightbox-fermer');
+
+  function ouvrirLightbox(src, alt){
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    lightbox.classList.add('ouverte');
+  }
+  function fermerLightbox(){
+    lightbox.classList.remove('ouverte');
+  }
+
+  lightboxFermer.addEventListener('click', fermerLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if(e.target === lightbox) fermerLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key !== 'Escape') return;
+    if(lightbox.classList.contains('ouverte')) fermerLightbox();
+    else if(modaleFond.classList.contains('ouverte')) fermerModale();
+  });
+
+  // Affichage initial
+  afficherCategorie('vase');
+</script>
+
+</body>
+</html>
